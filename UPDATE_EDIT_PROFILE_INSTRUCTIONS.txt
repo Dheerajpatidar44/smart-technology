@@ -1,0 +1,91 @@
+COMPLETE UPDATE INSTRUCTIONS FOR EDIT TECHNICIAN & PROFILE MODALS
+================================================================
+
+STEP 1: Add these state variables (after line 38):
+---------------------------------------------------
+const [editProfileFile, setEditProfileFile] = useState<File | null>(null);
+const [editProfilePreview, setEditProfilePreview] = useState<string>('');
+const [editCertFiles, setEditCertFiles] = useState<File[]>([]);
+const [editCertPreviews, setEditCertPreviews] = useState<string[]>([]);
+
+
+STEP 2: Update useEffect for showEditModal (replace existing):
+--------------------------------------------------------------
+useEffect(() => {
+  if (showEditModal) {
+    const init = Array.isArray(showEditModal.specialties) ? showEditModal.specialties : (showEditModal.specialty ? [showEditModal.specialty] : []);
+    const normalized: string[] = Array.from(new Set(init.map((x: any) => String(x || '').trim()).filter(Boolean)));
+    setSelectedSpecialties(normalized);
+    setEditProfilePreview(showEditModal.profileImage || '');
+    setEditCertPreviews(showEditModal.certifications || []);
+  } else {
+    setSelectedSpecialties([]);
+    setEditProfileFile(null);
+    setEditProfilePreview('');
+    setEditCertFiles([]);
+    setEditCertPreviews([]);
+  }
+}, [showEditModal]);
+
+
+STEP 3: Replace ENTIRE Edit Modal form (search for "showEditModal && typeof document"):
+---------------------------------------------------------------------------------------
+The Edit modal should have EXACT same structure as Add modal with:
+- Same 4 sections: Basic Info, Personal Profile, Professional Skills, Location
+- Profile image upload with preview
+- Certifications upload with preview  
+- All fields: gender, dob, languages, emergencyContact, experienceYears, skillLevel
+- Status dropdown: pending, verified, rejected, suspended, Available, Busy, Offline
+- Upload on submit (not on file select)
+
+
+STEP 4: Update Profile Modal to show new fields:
+------------------------------------------------
+Add these sections to showProfileModal:
+
+After email/phone section, add:
+<div className="col-span-2"><label className="text-sm font-medium text-slate-900 mb-1 block">Profile Image</label>
+{showProfileModal.profileImage && <img src={showProfileModal.profileImage} className="w-24 h-24 rounded-full object-cover border-2 border-slate-300" />}
+</div>
+
+<div><label className="text-sm font-medium text-slate-900 mb-1 block">Gender</label>
+<p className="text-sm text-slate-700">{showProfileModal.gender || 'N/A'}</p></div>
+
+<div><label className="text-sm font-medium text-slate-900 mb-1 block">DOB</label>
+<p className="text-sm text-slate-700">{showProfileModal.dob ? new Date(showProfileModal.dob).toLocaleDateString() : 'N/A'}</p></div>
+
+<div><label className="text-sm font-medium text-slate-900 mb-1 block">Languages</label>
+<p className="text-sm text-slate-700">{showProfileModal.languages?.join(', ') || 'N/A'}</p></div>
+
+<div><label className="text-sm font-medium text-slate-900 mb-1 block">Emergency Contact</label>
+<p className="text-sm text-slate-700">{showProfileModal.emergencyContact || 'N/A'}</p></div>
+
+<div><label className="text-sm font-medium text-slate-900 mb-1 block">Experience</label>
+<p className="text-sm text-slate-700">{showProfileModal.experienceYears || 0} years</p></div>
+
+<div><label className="text-sm font-medium text-slate-900 mb-1 block">Skill Level</label>
+<p className="text-sm text-slate-700">{showProfileModal.skillLevel || 'N/A'}</p></div>
+
+<div className="col-span-2"><label className="text-sm font-medium text-slate-900 mb-1 block">Certifications</label>
+{showProfileModal.certifications?.length > 0 && (
+  <div className="flex flex-wrap gap-2">
+    {showProfileModal.certifications.map((url, i) => (
+      <a key={i} href={url} target="_blank" className="w-16 h-16 border rounded-lg overflow-hidden">
+        {url.endsWith('.pdf') ? <div className="w-full h-full bg-red-100 flex items-center justify-center text-xs text-red-600 font-bold">PDF</div> : <img src={url} className="w-full h-full object-cover" />}
+      </a>
+    ))}
+  </div>
+)}
+</div>
+
+
+QUICK COPY-PASTE SOLUTION:
+==========================
+Since the file is large, the easiest way is to:
+1. Copy the entire Add Technician modal form
+2. Paste it into Edit modal, replacing the old form
+3. Change all input fields from "required" to "defaultValue={showEditModal.fieldName}"
+4. Add upload logic at form submit (same as Add modal)
+5. Replace YOUR_CLOUD_NAME with your Cloudinary name
+
+This ensures Edit modal has EXACT same UI as Add modal!

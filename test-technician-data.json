@@ -1,0 +1,47 @@
+{
+  "email": "chauhang101101@gmail.com",
+  "name": "John Smith",
+  "phone": "9876543210",
+  "password": "TechPass123!",
+  "specialties": [
+    "AC Repair",
+    "Refrigerator"
+  ],
+  "profileImage": "https://example.com/profile.jpg",
+  "gender": "male",
+  "dob": "1990-05-15",
+  "languages": [
+    "English",
+    "Hindi"
+  ],
+  "emergencyContact": "9876543211",
+  "religion": "Hindu",
+  "experienceYears": 5,
+  "skillLevel": "expert",
+  "certifications": [
+    "HVAC Certified",
+    "Electrical Safety"
+  ],
+  "address": "123 Tech Street, Mumbai",
+  "city": "Mumbai",
+  "state": "Maharashtra",
+  "pincode": "400001",
+  "idProof": {
+    "type": "aadhar",
+    "number": "1234-5678-9012",
+    "document": "uploads/id-proofs/aadhar-john-smith-1234567890.pdf"
+  },
+  "education": {
+    "qualification": "diploma",
+    "institution": "Technical Institute Mumbai",
+    "year": 2015,
+    "specialization": "Electrical Engineering"
+  },
+  "bankDetails": {
+    "accountHolderName": "John Smith",
+    "accountNumber": "1234567890123456",
+    "ifscCode": "HDFC0001234",
+    "bankName": "HDFC Bank",
+    "branchName": "Mumbai Central"
+  }
+}

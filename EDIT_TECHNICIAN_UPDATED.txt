@@ -1,0 +1,36 @@
+UPDATED EDIT TECHNICIAN MODAL - Replace the existing showEditModal section
+
+1. Add these state variables at the top (after line 38):
+  const [editProfileFile, setEditProfileFile] = useState<File | null>(null);
+  const [editProfilePreview, setEditProfilePreview] = useState<string>('');
+  const [editCertFiles, setEditCertFiles] = useState<File[]>([]);
+  const [editCertPreviews, setEditCertPreviews] = useState<string[]>([]);
+
+2. Update the useEffect for showEditModal (replace existing one around line 40):
+  useEffect(() => {
+    if (showEditModal) {
+      const init = Array.isArray(showEditModal.specialties) ? showEditModal.specialties : (showEditModal.specialty ? [showEditModal.specialty] : []);
+      const normalized: string[] = Array.from(new Set(init.map((x: any) => String(x || '').trim()).filter(Boolean)));
+      setSelectedSpecialties(normalized);
+      setEditProfilePreview(showEditModal.profileImage || '');
+      setEditCertPreviews(showEditModal.certifications || []);
+    } else {
+      setSelectedSpecialties([]);
+      setEditProfileFile(null);
+      setEditProfilePreview('');
+      setEditCertFiles([]);
+      setEditCertPreviews([]);
+    }
+  }, [showEditModal]);
+
+3. Replace YOUR_CLOUD_NAME with your actual Cloudinary cloud name in both places
+
+4. The Edit modal now has same structure as Add modal with:
+   - Profile image upload with preview
+   - All personal info fields (gender, dob, emergency contact, languages)
+   - Professional skills (experience, skill level, specialties)
+   - Certifications upload with preview
+   - All location fields
+   - Status dropdown includes: pending, verified, rejected, suspended, Available, Busy, Offline
+
+The form uploads images only when "Save" is clicked, keeping previews visible throughout editing.
